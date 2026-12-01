@@ -58,6 +58,8 @@ html{font-size:16px;-webkit-text-size-adjust:100%}
 #lb[hidden]{display:none}
 #lb img{max-width:96vw;max-height:92vh;object-fit:contain;border-radius:12px}
 #lbx{position:absolute;top:14px;right:14px;width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:#0f1f6b;font-size:24px;font-weight:800;cursor:pointer}
+.hero .map{display:block;width:min(100%,26rem);height:auto;margin:0 auto}
+@media (min-width:900px){header{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:1rem}.hero{margin-top:0}}
 </style></head><body>
 <canvas id="snow"></canvas>
 <header>
@@ -65,9 +67,9 @@ html{font-size:16px;-webkit-text-size-adjust:100%}
 <g fill="#c9d8ff"><path d="M50 18l10 22H40z"/><path d="M110 40l10 22h-20z"/><path d="M170 46l10 22h-20z"/><path d="M232 36l10 22h-20z"/><path d="M285 12l10 22h-20z"/></g>
 <g stroke="#c9d8ff" stroke-width="2"><path d="M80 45v22M205 52v26"/></g><g fill="#c9d8ff"><circle cx="80" cy="78" r="12"/><circle cx="205" cy="90" r="12"/></g></svg>
 <span class="fl" style="left:62%;top:150px">❄</span><span class="fl" style="left:8%;top:290px;font-size:24px">❄</span>
-<h1>Адвент-календар зі Сніжком</h1>
-<p class="intro">Привіт! Я зайчик Сніжок. Іду стежкою до Святвечора, а кожного дня на мене чекає історія з однієї області України і нове завдання. Ходімо разом! 🥕</p>
-<div class="hero">🐰🧣</div>
+<div class="ttl"><h1>Адвент-календар зі Сніжком</h1>
+<p class="intro">Привіт! Я зайчик Сніжок. Іду стежкою до Святвечора, а кожного дня на мене чекає історія з однієї області України і нове завдання. Ходімо разом! 🥕</p></div>
+<div class="hero"><img class="map" src="img/map.png" alt="Мапа України" onerror="this.parentNode.textContent='🐰🧣'"></div>
 </header>
 <div class="prog" id="prog"></div>
 <main id="main"><svg id="road"></svg></main>
