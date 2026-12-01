@@ -2,7 +2,7 @@
 <html lang="uk"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Адвент-календар - подорожуємо Україною</title>
+<title>Адвент-календар - різдвяна подорож Україною</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap&subset=cyrillic" rel="stylesheet">
 <style>
@@ -10,7 +10,7 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:Montserrat,"Segoe UI",system-ui,sans-serif;color:#fff;background:linear-gradient(var(--blue),var(--blue2) 87.5rem,#0f24a8);background-attachment:scroll;overflow-x:hidden}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
-header{position:relative;max-width:70rem;margin:0 auto;padding:2.75rem 1.5rem 1.125rem 2.55rem;overflow:hidden}
+header{position:relative;max-width:70rem;margin:0 auto;padding:2.75rem 1.5rem 1.125rem 2.25rem;overflow:hidden}
 h1{margin:0 0 0.875rem;font-size:clamp(1.4rem,6vw,2.4rem);line-height:1.05;font-weight:800;text-transform:uppercase;max-width:9em}
 .intro{max-width:30em;font-size:1rem;line-height:1.5;color:var(--ice);margin:0}
 .hero{font-size:clamp(4.375rem,20vw,7.5rem);line-height:1;margin-top:0.875rem}
@@ -67,6 +67,8 @@ html{font-size:16px;-webkit-text-size-adjust:100%}
 .task .vid{margin-bottom:.5rem}
 .task .vid+a{display:inline-block;margin-bottom:.75rem}
 .task .vid ~ div{margin-top:.75rem}
+.reg{display:none}
+.day.open .reg{display:block}
 </style></head><body>
 <canvas id="snow"></canvas>
 <header>
@@ -74,7 +76,7 @@ html{font-size:16px;-webkit-text-size-adjust:100%}
 <g fill="#c9d8ff"><path d="M50 18l10 22H40z"/><path d="M110 40l10 22h-20z"/><path d="M170 46l10 22h-20z"/><path d="M232 36l10 22h-20z"/><path d="M285 12l10 22h-20z"/></g>
 <g stroke="#c9d8ff" stroke-width="2"><path d="M80 45v22M205 52v26"/></g><g fill="#c9d8ff"><circle cx="80" cy="78" r="12"/><circle cx="205" cy="90" r="12"/></g></svg>
 <span class="fl" style="left:62%;top:150px">❄</span><span class="fl" style="left:8%;top:290px;font-size:24px">❄</span>
-<div class="ttl"><h1>Адвент-календар  - подорожуємо Україною</h1>
+<div class="ttl"><h1>Адвент-календар - різдвяна подорож Україною</h1>
 <p class="intro">Привіт! Я зайчик Сніжок. Іду стежкою до Святвечора, а кожного дня нас чекає історія з однієї області України і нове завдання. Ходімо разом! 🥕</p></div>
 <div class="hero"><img class="map" src="img/map.png" alt="Мапа України" onerror="this.parentNode.textContent='🐰🧣'"></div>
 </header>
@@ -85,13 +87,17 @@ html{font-size:16px;-webkit-text-size-adjust:100%}
 <script src="data.js"></script>
 <script>
 var A=window.ADVENT||[],C=window.CONFIG||{startDate:"2026-12-01"};
-var Z=["Ходімо далі!","Морквинка за кожне завдання! 🥕","Не поспішай, насолоджуйся!","Ти пройшов ще один день 🐾","Ти молодець!","Тримайся мене!"];
+var Z=["Ходімо далі!","Морквинка за кожне завдання! 🥕","Не поспішай, насолоджуйся!","Вже мерзнуть лапки 🐾","Ти молодець!","Тримайся мене!"];
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function txt(s){return esc(s).replace(/\n/g,"<br>")}
 function yid(u){var m=/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/.exec(u||"");return m?m[1]:""}
 function L(x){return Array.isArray(x)?x.filter(Boolean):(x?[x]:[])}
 function imgs(x){return L(x).map(function(u){return '<img class="pic" src="'+esc(u)+'" alt="" loading="lazy">'}).join("")}
-function vids(x){return L(x).map(function(u){var id=yid(u);return id?'<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'" title="Відео" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a href="https://youtu.be/'+id+'" target="_blank" rel="noopener">Відкрити на YouTube</a>':""}).join("")}
+function did(u){var m=/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/.exec(u||"");return m?m[1]:""}
+function vids(x){return L(x).map(function(u){var id=yid(u),g=did(u);
+if(id)return '<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'" title="Відео" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a href="https://youtu.be/'+id+'" target="_blank" rel="noopener">Відкрити на YouTube</a>';
+if(g)return '<div class="vid"><iframe src="https://drive.google.com/file/d/'+g+'/preview" title="Відео" allow="autoplay; fullscreen" allowfullscreen></iframe></div><a href="https://drive.google.com/file/d/'+g+'/view" target="_blank" rel="noopener">Відкрити на Google Диску</a>';
+return ""}).join("")}
 var key="advent_"+C.startDate,saved={};try{saved=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}
 function store(){try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){}}
 var sp=C.startDate.split("-"),start=new Date(+sp[0],+sp[1]-1,+sp[2]),td=new Date();td.setHours(0,0,0,0);
@@ -109,11 +115,11 @@ main.appendChild(el);
 el.querySelector(".node").onclick=function(){
 var c=document.getElementById("c"+n);
 if(n>cur){c.innerHTML='<h2>🐰 Ще рано!</h2><p>Зайчик каже: «Це віконце відкриється '+dt.getDate()+' '+months[dt.getMonth()]+'. Потерпи ще трішки!»</p>';c.classList.toggle("open");return}
-if(c.classList.contains("open")){c.classList.remove("open");c.innerHTML="";return}
+if(c.classList.contains("open")){c.classList.remove("open");el.classList.remove("open");c.innerHTML="";return}
 var sv=vids(d.video),ph='';
 c.innerHTML='<h2>День '+n+' · '+txt(d.region)+'</h2><p class="say">🐰 '+Z[n%Z.length]+'</p><p>'+txt(d.story)+'</p>'+imgs(d.storyImg)+sv+ph+
 '<div class="task"><span class="tag">'+txt(d.tag)+'</span>'+vids(d.taskVideo)+'<div>'+txt(d.task)+'</div>'+imgs(d.taskImg)+'</div><button class="btn'+(saved[n]?' on':'')+'">'+(saved[n]?"✔ Виконано!":"Я зробив(ла)! 🥕")+'</button>';
-c.classList.add("open");
+c.classList.add("open");el.classList.add("open");
 c.querySelector(".btn").onclick=function(){var nd=document.getElementById("n"+n);if(saved[n]){delete saved[n]}else{saved[n]=1}store();prog();
 this.classList.toggle("on",!!saved[n]);this.textContent=saved[n]?"✔ Виконано!":"Я зробив(ла)! 🥕";
 nd.classList.toggle("done",!!saved[n]);nd.firstChild.nodeValue=saved[n]?"✓":n}
