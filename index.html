@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Адвент-календар зі Сніжком</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{--blue:#1f3cff;--blue2:#1530d6;--ice:#c9d8ff;--ink:#0f1f6b;--sun:#ffd84d;--mint:#7be0a6;--soft:#eef2ff;--off:min(90px,18vw)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Montserrat,"Segoe UI",system-ui,sans-serif;color:#fff;background:linear-gradient(var(--blue),var(--blue2) 1400px,#0f24a8);background-attachment:scroll;overflow-x:hidden}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+header{position:relative;max-width:760px;margin:0 auto;padding:44px 20px 18px;overflow:hidden}
+h1{margin:0 0 14px;font-size:clamp(30px,8vw,56px);line-height:1.05;font-weight:800;text-transform:uppercase;max-width:9em}
+.intro{max-width:30em;font-size:16px;line-height:1.5;color:var(--ice);margin:0}
+.hero{font-size:clamp(70px,20vw,120px);line-height:1;margin-top:14px}
+.gar{position:absolute;top:0;right:-10px;width:min(300px,52vw);pointer-events:none}
+.fl{position:absolute;color:var(--ice);opacity:.5;font-size:34px;pointer-events:none}
+.prog{position:sticky;top:8px;z-index:10;width:max-content;margin:6px auto 0;background:#0f1f6bdd;border-radius:999px;padding:8px 18px;font-weight:700;backdrop-filter:blur(4px)}
+main{position:relative;max-width:560px;margin:24px auto 0;padding:10px 16px 40px}
+#road{position:absolute;left:0;top:0;pointer-events:none}
+.day{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;margin-bottom:60px}
+.node{position:relative;width:80px;height:80px;border-radius:50%;border:0;background:#fff;color:var(--blue);font:800 30px Montserrat,sans-serif;cursor:pointer;box-shadow:0 6px 0 #0f24a8,0 10px 20px #0006;transition:transform .15s}
+.day:nth-child(odd) .node{transform:translateX(calc(-1*var(--off)))}
+.day:nth-child(even) .node{transform:translateX(var(--off))}
+.node:active{filter:brightness(.95)}
+.node small{display:block;font-size:11px;font-weight:700;margin-top:-3px;color:#5a6bd8}
+.node.cur{background:var(--sun);color:var(--ink)}.node.cur small{color:#7a5d00}
+.node.done{background:var(--mint);color:#0b5a33}.node.done small{color:#0b5a33}
+.node.lock{background:#ffffff40;color:#fff;box-shadow:none;font-size:26px}.node.lock small{color:#fff}
+.bunny{position:absolute;left:-62px;top:-18px;font-size:50px;animation:hop 1.3s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(-9px)}}
+.card{display:none;width:100%;background:#fff;color:var(--ink);border-radius:24px;padding:20px;margin-top:20px;box-shadow:0 12px 30px #0a1a9a88;line-height:1.5}
+.card.open{display:block}
+.card h2{margin:0 0 10px;font-size:20px;line-height:1.25}
+.say{background:var(--soft);border-radius:16px;padding:8px 14px;margin:0 0 12px;font-weight:700;font-size:14px}
+.pic{display:block;width:100%;border-radius:14px;margin:12px 0}
+.vid{aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;margin:12px 0 6px}
+.vid iframe{width:100%;height:100%;border:0}
+.vid.none{display:flex;align-items:center;justify-content:center;text-align:center;background:var(--soft);padding:12px;font-size:14px}
+.card a{color:var(--blue)}
+.task{background:var(--soft);border-radius:16px;padding:14px;margin-top:14px}
+.tag{display:inline-block;background:var(--blue);color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;margin-bottom:6px}
+.btn{margin-top:14px;padding:12px 20px;border:0;border-radius:999px;background:var(--blue);color:#fff;font:700 16px Montserrat,sans-serif;cursor:pointer}
+.btn.on{background:#1c8a57}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+footer{text-align:center;padding:10px 20px 70px}
+footer .hero{margin:0}
+@media (prefers-reduced-motion:reduce){.bunny{animation:none}}
+</style></head><body>
+<canvas id="snow"></canvas>
+<header>
+<svg class="gar" viewBox="0 0 300 130" aria-hidden="true"><path d="M0 8 Q150 75 300 18" fill="none" stroke="#c9d8ff" stroke-width="2"/>
+<g fill="#c9d8ff"><path d="M50 18l10 22H40z"/><path d="M110 40l10 22h-20z"/><path d="M170 46l10 22h-20z"/><path d="M232 36l10 22h-20z"/><path d="M285 12l10 22h-20z"/></g>
+<g stroke="#c9d8ff" stroke-width="2"><path d="M80 45v22M205 52v26"/></g><g fill="#c9d8ff"><circle cx="80" cy="78" r="12"/><circle cx="205" cy="90" r="12"/></g></svg>
+<span class="fl" style="left:62%;top:150px">❄</span><span class="fl" style="left:8%;top:290px;font-size:24px">❄</span>
+<h1>Адвент-календар зі Сніжком</h1>
+<p class="intro">Привіт! Я зайчик Сніжок. Іду стежкою до Святвечора, а кожного дня на мене чекає історія з однієї області України і нове завдання. Ходімо разом! 🥕</p>
+<div class="hero">🐰🧣</div>
+</header>
+<div class="prog" id="prog"></div>
+<main id="main"><svg id="road"></svg></main>
+<footer><div class="hero">🌟🐰🎄</div><h2>Ура! Ми дійшли до Різдва!</h2><p>Христос народився! Славімо Його! 💛💙</p></footer>
+<script src="data.js"></script>
+<script>
+var A=window.ADVENT||[],C=window.CONFIG||{startDate:"2026-12-01"};
+var Z=["Ходімо далі!","Морквинка за кожне завдання! 🥕","Не поспішай, насолоджуйся!","Я вже мерзну лапки 🐾","Ти молодець!","Тримайся мене!"];
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function txt(s){return esc(s).replace(/\n/g,"<br>")}
+function yid(u){var m=/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/.exec(u||"");return m?m[1]:""}
+function img(s){return s?'<img class="pic" src="'+esc(s)+'" alt="">':""}
+var key="advent_"+C.startDate,saved={};try{saved=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}
+function store(){try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){}}
+var sp=C.startDate.split("-"),start=new Date(+sp[0],+sp[1]-1,+sp[2]),td=new Date();td.setHours(0,0,0,0);
+var cur=Math.round((td-start)/864e5)+1;cur=Math.max(0,Math.min(cur,A.length));
+if(/all/.test(location.hash+location.search))cur=A.length;
+var main=document.getElementById("main"),svg=document.getElementById("road");
+function prog(){document.getElementById("prog").textContent="🥕 "+Object.keys(saved).length+" з "+A.length}
+var months=["січня","лютого","березня","квітня","травня","червня","липня","серпня","вересня","жовтня","листопада","грудня"];
+A.forEach(function(d,i){
+var n=i+1,lock=n>cur,dt=new Date(start.getTime());dt.setDate(dt.getDate()+i);
+var el=document.createElement("div");el.className="day";
+var cl="node"+(lock?" lock":n===cur?" cur":"")+(saved[n]?" done":"");
+el.innerHTML='<button class="'+cl+'" id="n'+n+'" aria-label="День '+n+'">'+(lock?"🔒":saved[n]?"✓":n)+'<small>'+dt.getDate()+' '+months[dt.getMonth()]+'</small>'+(n===cur?'<span class="bunny">🐰</span>':'')+'</button><div class="card" id="c'+n+'"></div>';
+main.appendChild(el);
+el.querySelector(".node").onclick=function(){
+var c=document.getElementById("c"+n);
+if(n>cur){c.innerHTML='<h2>🐰 Ще рано!</h2><p>Зайчик каже: «Це віконце відкриється '+dt.getDate()+' '+months[dt.getMonth()]+'. Потерпи ще трішки!»</p>';c.classList.toggle("open");return}
+if(c.classList.contains("open")){c.classList.remove("open");c.innerHTML="";return}
+var id=yid(d.video);
+c.innerHTML='<h2>День '+n+' · '+txt(d.region)+'</h2><p class="say">🐰 '+Z[n%Z.length]+'</p><p>'+txt(d.story)+'</p>'+img(d.storyImg)+
+(id?'<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'" title="Відео" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a href="https://youtu.be/'+id+'" target="_blank" rel="noopener">Відкрити на YouTube</a>':'<div class="vid none">🎬 Відео для цього дня скоро з’явиться</div>')+
+'<div class="task"><span class="tag">'+txt(d.tag)+'</span><div>'+txt(d.task)+'</div>'+img(d.taskImg)+'</div><button class="btn'+(saved[n]?' on':'')+'">'+(saved[n]?"✔ Виконано!":"Я зробив(ла)! 🥕")+'</button>';
+c.classList.add("open");
+c.querySelector(".btn").onclick=function(){var nd=document.getElementById("n"+n);if(saved[n]){delete saved[n]}else{saved[n]=1}store();prog();
+this.classList.toggle("on",!!saved[n]);this.textContent=saved[n]?"✔ Виконано!":"Я зробив(ла)! 🥕";
+nd.classList.toggle("done",!!saved[n]);nd.firstChild.nodeValue=saved[n]?"✓":n}
+}});
+prog();
+function road(){var nodes=main.querySelectorAll(".node");if(nodes.length<2)return;var mr=main.getBoundingClientRect(),p=[];
+nodes.forEach(function(n){var r=n.getBoundingClientRect();p.push([r.left-mr.left+r.width/2,r.top-mr.top+r.height/2])});
+var d="M"+p[0][0]+" "+p[0][1];for(var i=1;i<p.length;i++){var a=p[i-1],b=p[i],y=(a[1]+b[1])/2;d+=" C"+a[0]+" "+y+" "+b[0]+" "+y+" "+b[0]+" "+b[1]}
+svg.setAttribute("width",mr.width);svg.setAttribute("height",mr.height);
+svg.innerHTML='<path d="'+d+'" fill="none" stroke="#ffffff2a" stroke-width="38" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="1 15" stroke-linecap="round"/>'}
+if(window.ResizeObserver)new ResizeObserver(road).observe(main);addEventListener("load",road);addEventListener("resize",road);road();
+var t=document.getElementById("n"+cur);if(t&&cur>1)setTimeout(function(){t.scrollIntoView({block:"center"})},400);
+/* сніг */
+(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var c=document.getElementById("snow"),x=c.getContext("2d"),W,H,F=[];
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener("resize",rs);
+for(var i=0;i<80;i++)F.push({x:Math.random()*W,y:Math.random()*H,r:1.3+Math.random()*3.2,s:.35+Math.random()*1.1,d:Math.random()*6.3});
+(function loop(){x.clearRect(0,0,W,H);F.forEach(function(f){f.y+=f.s;f.d+=.012;f.x+=Math.sin(f.d)*.6+.15;if(f.y>H+6||f.x>W+6){f.y=-6;f.x=Math.random()*W}
+x.fillStyle="rgba(255,255,255,"+(.45+f.r/8)+")";x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()});requestAnimationFrame(loop)})()})();
+</script></body></html>
