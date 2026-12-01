@@ -2,7 +2,7 @@
 <html lang="uk"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Адвент-календар подорожуємо Україною</title>
+<title>Адвент-календар - подорожуємо Україною</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap&subset=cyrillic" rel="stylesheet">
 <style>
@@ -11,7 +11,7 @@
 body{margin:0;font-family:Montserrat,"Segoe UI",system-ui,sans-serif;color:#fff;background:linear-gradient(var(--blue),var(--blue2) 87.5rem,#0f24a8);background-attachment:scroll;overflow-x:hidden}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 header{position:relative;max-width:60rem;margin:0 auto;padding:2.75rem 1.25rem 1.125rem;overflow:hidden}
-h1{margin:0 0 0.875rem;font-size:clamp(1.4rem,6vw,2.4rem);line-height:1.05;font-weight:800;text-transform:uppercase;max-width:9em}
+h1{margin:0 0 0.875rem;font-size:clamp(1.4rem,6vw,2.5rem);line-height:1.05;font-weight:800;text-transform:uppercase;max-width:9em}
 .intro{max-width:30em;font-size:1rem;line-height:1.5;color:var(--ice);margin:0}
 .hero{font-size:clamp(4.375rem,20vw,7.5rem);line-height:1;margin-top:0.875rem}
 .gar{position:absolute;top:0;right:-0.625rem;width:min(18.75rem,52vw);pointer-events:none}
@@ -60,13 +60,17 @@ html{font-size:16px;-webkit-text-size-adjust:100%}
 #lbx{position:absolute;top:14px;right:14px;width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:#0f1f6b;font-size:24px;font-weight:800;cursor:pointer}
 .hero .map{display:block;width:min(100%,40rem);height:auto;margin:0 auto}
 @media (min-width:900px){header{display:grid;grid-template-columns:1.1fr 1.2fr;align-items:center;gap:1rem}.hero{margin-top:0}}
+.reg{position:absolute;top:2.5rem;width:6.5rem;height:5.5rem;object-fit:contain;transform:translate(-50%,-50%);filter:drop-shadow(0 .25rem .4rem #0006);pointer-events:none;z-index:1}
+.day:nth-child(odd) .reg{left:calc(50% + var(--off))}
+.day:nth-child(even) .reg{left:calc(50% - var(--off))}
+.day:nth-child(even) .bunny{left:auto;right:-3.875rem}
 </style></head><body>
 <canvas id="snow"></canvas>
 <header>
 <svg class="gar" viewBox="0 0 300 130" aria-hidden="true"><path d="M0 8 Q150 75 300 18" fill="none" stroke="#c9d8ff" stroke-width="2"/>
 <g fill="#c9d8ff"><path d="M50 18l10 22H40z"/><path d="M110 40l10 22h-20z"/><path d="M170 46l10 22h-20z"/><path d="M232 36l10 22h-20z"/><path d="M285 12l10 22h-20z"/></g>
 <g stroke="#c9d8ff" stroke-width="2"><path d="M80 45v22M205 52v26"/></g><g fill="#c9d8ff"><circle cx="80" cy="78" r="12"/><circle cx="205" cy="90" r="12"/></g></svg>
-<span class="fl" style="left:32%;top:150px">❄</span><span class="fl" style="left:8%;top:290px;font-size:18px">❄</span>
+<span class="fl" style="left:62%;top:150px">❄</span><span class="fl" style="left:8%;top:290px;font-size:24px">❄</span>
 <div class="ttl"><h1>Адвент-календар - подорожуємо Україною</h1>
 <p class="intro">Привіт! Я зайчик Сніжок. Іду стежкою до Святвечора, а кожного дня нас чекає історія з однієї області України і нове завдання. Ходімо разом! 🥕</p></div>
 <div class="hero"><img class="map" src="img/map.png" alt="Мапа України" onerror="this.parentNode.textContent='🐰🧣'"></div>
@@ -97,7 +101,7 @@ A.forEach(function(d,i){
 var n=i+1,lock=n>cur,dt=new Date(start.getTime());dt.setDate(dt.getDate()+i);
 var el=document.createElement("div");el.className="day";
 var cl="node"+(lock?" lock":n===cur?" cur":"")+(saved[n]?" done":"");
-el.innerHTML='<button class="'+cl+'" id="n'+n+'" aria-label="День '+n+'">'+(lock?"🔒":saved[n]?"✓":n)+'<small>'+dt.getDate()+' '+months[dt.getMonth()]+'</small>'+(n===cur?'<span class="bunny">🐰</span>':'')+'</button><div class="card" id="c'+n+'"></div>';
+el.innerHTML='<button class="'+cl+'" id="n'+n+'" aria-label="День '+n+'">'+(lock?"🔒":saved[n]?"✓":n)+'<small>'+dt.getDate()+' '+months[dt.getMonth()]+'</small>'+(n===cur?'<span class="bunny">🐰</span>':'')+'</button>'+(lock?'':'<img class="reg" src="'+esc(d.regionImg||"img/oblast"+n+".png")+'" alt="" onerror="this.remove()">')+'<div class="card" id="c'+n+'"></div>';
 main.appendChild(el);
 el.querySelector(".node").onclick=function(){
 var c=document.getElementById("c"+n);
