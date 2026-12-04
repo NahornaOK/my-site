@@ -72,6 +72,11 @@ html{font-size:16px;-webkit-text-size-adjust:100%}
 h1 span{display:block;white-space:nowrap}
 .ttl{min-width:0}
 @media (min-width:900px){h1{font-size:clamp(1.4rem,3vw,3.4rem)}}
+.ans{margin-top:.75rem}
+.ans summary{display:inline-block;cursor:pointer;list-style:none;background:var(--blue);color:#fff;border-radius:999px;padding:.4rem 1rem;font-weight:700}
+.ans summary::-webkit-details-marker{display:none}
+.ans[open] summary{background:#1c8a57}
+.ans .atxt{margin-top:.5rem;font-weight:700}
 </style></head><body>
 <canvas id="snow"></canvas>
 <header>
@@ -101,6 +106,7 @@ function vids(x){return L(x).map(function(u){var id=yid(u),g=did(u);
 if(id)return '<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'" title="Відео" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a href="https://youtu.be/'+id+'" target="_blank" rel="noopener">Відкрити на YouTube</a>';
 if(g)return '<div class="vid"><iframe src="https://drive.google.com/file/d/'+g+'/preview" title="Відео" allow="autoplay; fullscreen" allowfullscreen></iframe></div><a href="https://drive.google.com/file/d/'+g+'/view" target="_blank" rel="noopener">Відкрити на Google Диску</a>';
 return ""}).join("")}
+function ans(d){var a=L(d.answerImg),t=d.answer;if(!a.length&&!t)return"";return '<details class="ans"><summary>Відповідь</summary>'+(t?'<div class="atxt">'+txt(t)+'</div>':'')+imgs(a)+'</details>'}
 var key="advent_"+C.startDate,saved={};try{saved=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}
 function store(){try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){}}
 var sp=C.startDate.split("-"),start=new Date(+sp[0],+sp[1]-1,+sp[2]),td=new Date();td.setHours(0,0,0,0);
@@ -121,7 +127,7 @@ if(n>cur){c.innerHTML='<h2>🐰 Ще рано!</h2><p>Зайчик каже: «�
 if(c.classList.contains("open")){c.classList.remove("open");el.classList.remove("open");c.innerHTML="";return}
 var sv=vids(d.video),ph='';
 c.innerHTML='<h2>День '+n+' · '+txt(d.region)+'</h2><p class="say">🐰 '+Z[n%Z.length]+'</p><p>'+txt(d.story)+'</p>'+imgs(d.storyImg)+sv+ph+
-'<div class="task"><span class="tag">'+txt(d.tag)+'</span>'+vids(d.taskVideo)+'<div>'+txt(d.task)+'</div>'+imgs(d.taskImg)+'</div><button class="btn'+(saved[n]?' on':'')+'">'+(saved[n]?"✔ Виконано!":"Я зробив(ла)! 🥕")+'</button>';
+'<div class="task"><span class="tag">'+txt(d.tag)+'</span>'+vids(d.taskVideo)+'<div>'+txt(d.task)+'</div>'+imgs(d.taskImg)+ans(d)+'</div><button class="btn'+(saved[n]?' on':'')+'">'+(saved[n]?"✔ Виконано!":"Я зробив(ла)! 🥕")+'</button>';
 c.classList.add("open");el.classList.add("open");
 c.querySelector(".btn").onclick=function(){var nd=document.getElementById("n"+n);if(saved[n]){delete saved[n]}else{saved[n]=1}store();prog();
 this.classList.toggle("on",!!saved[n]);this.textContent=saved[n]?"✔ Виконано!":"Я зробив(ла)! 🥕";
